@@ -13,7 +13,7 @@ while(again.ToLower() == "a")
     Console.WriteLine();
 
     // Vstup pro počet generovaných čísel
-    Console.Write("Zadejte počet generovaných (celé kladné číslo): ");
+    Console.Write("Zadejte počet generovaných čísel (celé kladné číslo): ");
     int n;
     while(!int.TryParse(Console.ReadLine(), out n) || n<=0 )
     {
@@ -28,12 +28,20 @@ while(again.ToLower() == "a")
         Console.Write("Nezadali jste celé číslo! Zadejte dolní mez znovu: ");
     }
 
+    // Vstup pro horní mez
+    Console.Write("Zadejte dolní mez (celé číslo větší nebo rovno hodnotě pro dolní mez): ");
+    int upperBound;
+    while(!int.TryParse(Console.ReadLine(), out upperBound) || upperBound < lowerBound)
+    {
+        Console.Write("Nezadali jste celé číslo nebo je horní mez menší než dolní mez! Zadejte horní mez znovu: ");
+    }
+
     
     // Rekapitulace zadaných hodnot
     Console.WriteLine();
     Console.WriteLine("====================================");
     // Proměnné vypsané vedle sebe
-    Console.WriteLine($"První číslo: {n}; Další číslo: {lowerBound}");
+    Console.WriteLine($"První číslo: {n}; Další číslo: {lowerBound}; Další číslo: {upperBound} ");
     
     Console.WriteLine("====================================");
     Console.WriteLine();
@@ -41,7 +49,21 @@ while(again.ToLower() == "a")
 
     // Začátek konkrétního algoritmu
 
+    // Deklarace pole a alokace v paměti
+    int [] myRandNumbs = new int[n];
 
+    // Inicializace generátoru nahodných čísel
+    Random myRandNumb = new Random();
+
+    //Random myRandNumb = new Random(50); //Pevný seed pro testovací účely (vždy stejná čísla)
+
+    Console.WriteLine("Generovaná čísla: ");
+    for (int i = 0; i < myRandNumbs.Length; i++ )
+    {
+        // Generování i-tého náhodného čísla
+        myRandNumbs[i] = myRandNumb.Next(lowerBound, upperBound+1);
+        Console.Write($"{myRandNumbs [i]};");
+    }
 
 
     // Konec konkrétního algoritmu
