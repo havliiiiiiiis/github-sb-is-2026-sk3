@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\aaa\\github-sb-is-2026-sk3\\IS-Programy\\program005a-max-min\\program005a-max-min.csproj": {}
+    "C:\\aaa\\github-sb-is-2026-sk3\\IS-Programy\\program005a-max-min\\program005a-max-min.csproj": {}
   },
   "projects": {
-    "c:\\aaa\\github-sb-is-2026-sk3\\IS-Programy\\program005a-max-min\\program005a-max-min.csproj": {
+    "C:\\aaa\\github-sb-is-2026-sk3\\IS-Programy\\program005a-max-min\\program005a-max-min.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\aaa\\github-sb-is-2026-sk3\\IS-Programy\\program005a-max-min\\program005a-max-min.csproj",
+        "projectUniqueName": "C:\\aaa\\github-sb-is-2026-sk3\\IS-Programy\\program005a-max-min\\program005a-max-min.csproj",
         "projectName": "program005a-max-min",
-        "projectPath": "c:\\aaa\\github-sb-is-2026-sk3\\IS-Programy\\program005a-max-min\\program005a-max-min.csproj",
+        "projectPath": "C:\\aaa\\github-sb-is-2026-sk3\\IS-Programy\\program005a-max-min\\program005a-max-min.csproj",
         "packagesPath": "C:\\Users\\Lenovo\\.nuget\\packages\\",
-        "outputPath": "c:\\aaa\\github-sb-is-2026-sk3\\IS-Programy\\program005a-max-min\\obj\\",
+        "outputPath": "C:\\aaa\\github-sb-is-2026-sk3\\IS-Programy\\program005a-max-min\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config"

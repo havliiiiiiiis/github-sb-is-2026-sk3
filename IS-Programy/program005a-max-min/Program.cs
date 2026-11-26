@@ -1,4 +1,4 @@
-﻿﻿string again = "a";
+﻿string again = "a";
 Console.Clear();
 // .ToLower() převede vstup na malá písmena, takže program bude pokračovat při zadávání malého "a" tak i velkého "A"
 while(again.ToLower() == "a")
@@ -36,7 +36,7 @@ while(again.ToLower() == "a")
         Console.Write("Nezadali jste celé číslo nebo je horní mez menší než dolní mez! Zadejte horní mez znovu: ");
     }
 
-  
+
     // Rekapitulace zadaných hodnot
     Console.WriteLine();
     Console.WriteLine("==================================");
@@ -45,9 +45,6 @@ while(again.ToLower() == "a")
     Console.WriteLine("==================================");
     Console.WriteLine();    
 
-
-
-    // Začátek konkrétního algoritmu
 
     // Deklarace pole a jeho alokace v paměti
     int[] myRandNumbs = new int[n];
@@ -65,10 +62,36 @@ while(again.ToLower() == "a")
     }
     
     
+    // Začátek konkrétního algoritmu
 
+    int max = myRandNumbs [0];
+    int min = myRandNumbs [0];
+    int posMax = 0;
+    int posMin = 0;
 
+    for (int i = 1; i < n; i++)
+    {
+        if (myRandNumbs[i] > max);
+        {
+            max = myRandNumbs[i];
+            posMax = i;
+        }
 
+        if (myRandNumbs[i] < min);
+        {
+            min = myRandNumbs[i];
+            posMin = i;
+        }
+    }
 
+    Console.WriteLine();
+    Console.WriteLine("===========================");
+    Console.WriteLine($"Max: {max}");
+    Console.WriteLine($"Pozice prvního max: {posMax}");
+    Console.WriteLine($"Min: {min}");
+    Console.WriteLine($"Pozice prvního min: {posMin}");
+    Console.WriteLine("===========================");
+    Console.WriteLine();
 
     // Konec konkrétního algoritmu
     
