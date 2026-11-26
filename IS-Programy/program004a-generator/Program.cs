@@ -4,20 +4,20 @@ Console.Clear();
 while(again.ToLower() == "a")
 {
     Console.Clear();
-    Console.WriteLine("***************************************");
-    Console.WriteLine("************** Generátor **************");
-    Console.WriteLine("***************************************");
-    Console.WriteLine("********** Sebastian Beneš ************");
-    Console.WriteLine("***************************************");
-    Console.WriteLine("***************************************");
+    Console.WriteLine("****************************************");
+    Console.WriteLine("************** Generátor ***************");
+    Console.WriteLine("****************************************");
+    Console.WriteLine("********** Sebastian Beneš *************");
+    Console.WriteLine("****************************************");
+    Console.WriteLine("****************************************");
     Console.WriteLine();
 
     // Vstup pro počet generovaných čísel
-    Console.Write("Zadejte počet generovaných čísel (celé kladné číslo): ");
+    Console.Write("Zadejte počet generovaných čísel (kladné celé číslo): ");
     int n;
     while(!int.TryParse(Console.ReadLine(), out n) || n<=0 )
     {
-        Console.Write("Nezadali jste celé kladné číslo! Zadejte počet čísel znovu: ");
+        Console.Write("Nezadali jste celé kladné celé číslo! Zadejte počet čísel znovu: ");
     }
 
     // Vstup pro dolní mez
@@ -29,49 +29,76 @@ while(again.ToLower() == "a")
     }
 
     // Vstup pro horní mez
-    Console.Write("Zadejte dolní mez (celé číslo větší nebo rovno hodnotě pro dolní mez): ");
+    Console.Write("Zadejte horní mez (celé číslo větší nebo rovno hodnotě pro dolní mez): ");
     int upperBound;
     while(!int.TryParse(Console.ReadLine(), out upperBound) || upperBound < lowerBound)
     {
         Console.Write("Nezadali jste celé číslo nebo je horní mez menší než dolní mez! Zadejte horní mez znovu: ");
     }
 
-    
+  
     // Rekapitulace zadaných hodnot
     Console.WriteLine();
-    Console.WriteLine("====================================");
-    // Proměnné vypsané vedle sebe
-    Console.WriteLine($"První číslo: {n}; Další číslo: {lowerBound}; Další číslo: {upperBound} ");
-    
-    Console.WriteLine("====================================");
-    Console.WriteLine();
-    
+    Console.WriteLine("==================================");
+    // Výpis zadaných hodnot do jednoho řádku
+    Console.WriteLine($"Počet generovaných čísel: {n}; Dolní mez: {lowerBound}; Horní mez: {upperBound}");
+    Console.WriteLine("==================================");
+    Console.WriteLine();    
+
+
 
     // Začátek konkrétního algoritmu
 
-    // Deklarace pole a alokace v paměti
-    int [] myRandNumbs = new int[n];
+    // Deklarace pole a jeho alokace v paměti
+    int[] myRandNumbs = new int[n];
 
-    // Inicializace generátoru nahodných čísel
+    // Inicializace generátoru náhodných čísel
     Random myRandNumb = new Random();
+    // Random myRandNumb = new Random(50); // Pevný seed pro testovací účely (vždy stejná čísla)
 
-    //Random myRandNumb = new Random(50); //Pevný seed pro testovací účely (vždy stejná čísla)
+    // záporná, kladná a nuly
+    int negativeNumbs = 0;
+    int positiveNumbs = 0;
+    int zeros = 0;
+
+    // sudá a lichá
+    int evenNumbs = 0;
+    int oddNumbs = 0;
 
     Console.WriteLine("Generovaná čísla: ");
-    for (int i = 0; i < myRandNumbs.Length; i++ )
+    for(int i = 0; i < myRandNumbs.Length; i++ )
     {
         // Generování i-tého náhodného čísla
         myRandNumbs[i] = myRandNumb.Next(lowerBound, upperBound+1);
-        Console.Write($"{myRandNumbs [i]};");
+        Console.Write($"{myRandNumbs[i]}; ");
+
+        // kladná, záporná nebo nuly
+        if(myRandNumbs[i] < 0)
+           negativeNumbs++;
+        else if(myRandNumbs[i] > 0)
+            positiveNumbs++;
+        else
+            zeros++;
+
+        // sudá a lichá čísla
+        if(myRandNumbs[i] % 2 == 0)
+            evenNumbs++;
+        else
+            oddNumbs++;     
     }
 
-
+    Console.WriteLine();
+    Console.WriteLine("==================================");
+    Console.WriteLine($"Počet záporných čísel: {negativeNumbs}");
+    Console.WriteLine($"Počet kladných čísel: {positiveNumbs}");
+    Console.WriteLine($"Počet nul: {zeros}");
+    Console.WriteLine("==================================");
+    Console.WriteLine($"Počet sudých čísel: {evenNumbs}");
+    Console.WriteLine($"Počet lichých čísel: {oddNumbs}");
+    Console.WriteLine("==================================");
+    Console.WriteLine();
     // Konec konkrétního algoritmu
     
-
-
-
-
     // Dotaz směrem k uživateli na opakování
     Console.WriteLine();
     Console.WriteLine();
