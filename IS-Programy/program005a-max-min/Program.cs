@@ -93,6 +93,55 @@ while(again.ToLower() == "a")
     Console.WriteLine("===========================");
     Console.WriteLine();
 
+    // Vykreslení obrazce, jehož výška a šířka je řízena hodnotou maxima
+
+    if (max >= 3)
+    {
+        //bude se vykreslovat
+        for (int i = 0; i < max; i++)
+        {
+            int spaces = 0;
+            int stars = 0;
+
+            if ( i < max/2)
+
+            {
+                // Horní polovina obrazce
+                spaces = i;
+                stars = max - (2 * i);
+            }
+
+            else
+            {
+                // Dolní polovina obrazce (musí se řešit zda je max liché nebo sudé)
+
+            }
+
+            // Vykreslení mezer
+            for(int sp = 0; sp < spaces; sp++)
+            {
+                Console.Write(" ");
+            }
+
+            // Vykreslení hvězd
+            for(int st = 0; st < stars; st++)
+            {
+                Console.Write("*");
+            }
+
+        }
+    }
+
+    else
+    {
+        Console.WriteLine("Maximum je menší než 3 => 3 obrazec se nevykreslí");
+    }
+
+
+
+
+
+
     // Konec konkrétního algoritmu
     
 
