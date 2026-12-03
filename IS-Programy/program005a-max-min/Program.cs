@@ -7,7 +7,7 @@ while(again.ToLower() == "a")
     Console.WriteLine("****************************************");
     Console.WriteLine("********* Generátor max min ************");
     Console.WriteLine("****************************************");
-    Console.WriteLine("************ Tomáš Žižka ***************");
+    Console.WriteLine("********** Sebastian Beneš *************");
     Console.WriteLine("****************************************");
     Console.WriteLine("****************************************");
     Console.WriteLine();

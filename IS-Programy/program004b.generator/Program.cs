@@ -7,7 +7,7 @@ while(again.ToLower() == "a")
     Console.WriteLine("****************************************");
     Console.WriteLine("**** Generátor pseudonáhodných čísel ***");
     Console.WriteLine("****************************************");
-    Console.WriteLine("************ Tomáš Žižka ***************");
+    Console.WriteLine("********** Sebastian Beneš *************");
     Console.WriteLine("****************************************");
     Console.WriteLine("****************************************");
     Console.WriteLine();
