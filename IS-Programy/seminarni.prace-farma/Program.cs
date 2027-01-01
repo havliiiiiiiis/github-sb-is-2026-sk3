@@ -619,3 +619,99 @@ class Program
             Console.WriteLine("Hru se nepodarilo ulozit.");
         }
     }
+// Nacteni hry ze souboru
+    static void LoadGame()
+    {
+        try
+        {
+            if (!File.Exists("farm_save.json"))
+            {
+                Console.WriteLine("Ulozena hra nebyla nalezena!");
+                return;
+            }
+
+            string json = File.ReadAllText("farm_save.json");
+
+            SaveData? data = JsonSerializer.Deserialize<SaveData>(json);
+
+            if (data == null ||
+                data.Money < 0 ||
+                data.Money > 100000000 ||
+                data.Seeds == null ||
+                data.Harvest == null ||
+                data.Plots == null ||
+                data.Seeds.Length != 6 ||
+                data.Harvest.Length != 6 ||
+                data.Plots.Length != 25)
+            {
+                Console.WriteLine("Ulozena hra obsahuje neplatna data!");
+                return;
+            }
+
+            for (int i = 0; i < 6; i++)
+            {
+                if (data.Seeds[i] < 0 ||
+                    data.Seeds[i] > 1000000 ||
+                    data.Harvest[i] < 0 ||
+                    data.Harvest[i] > 1000000)
+                {
+                    Console.WriteLine("Ulozena hra obsahuje neplatne hodnoty!");
+                    return;
+                }
+            }
+
+            foreach (PlotSave savedPlot in data.Plots)
+            {
+                if (savedPlot == null ||
+                    savedPlot.CropIndex < -1 ||
+                    savedPlot.CropIndex >= crops.Length ||
+                    double.IsNaN(savedPlot.RemainingSeconds) ||
+                    double.IsInfinity(savedPlot.RemainingSeconds) ||
+                    savedPlot.RemainingSeconds < 0 ||
+                    savedPlot.RemainingSeconds > 1000000 ||
+                    (savedPlot.CropIndex == -1 &&
+                     savedPlot.RemainingSeconds != 0))
+                {
+                    Console.WriteLine("Ulozena hra obsahuje neplatne udaje o polich!");
+                    return;
+                }
+            }
+
+            money = data.Money;
+            seeds = data.Seeds;
+            harvest = data.Harvest;
+
+            int index = 0;
+
+            for (int row = 0; row < 5; row++)
+            {
+                for (int col = 0; col < 5; col++)
+                {
+                    PlotSave savedPlot = data.Plots[index];
+
+                    farm[row, col].CropIndex = savedPlot.CropIndex;
+
+                    if (savedPlot.CropIndex == -1)
+                    {
+                        farm[row, col].ReadyAt = null;
+                    }
+                    else
+                    {
+                        // Po nacteni pokracuje odpocet zbyvajicim casem
+                        farm[row, col].ReadyAt =
+                            DateTime.Now.AddSeconds(savedPlot.RemainingSeconds);
+                    }
+
+                    index++;
+                }
+            }
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("Hra byla uspesne nactena!");
+            Console.ResetColor();
+        }
+        catch (Exception)
+        {
+            Console.WriteLine("Hru se nepodarilo nacist!");
+        }
+    }
