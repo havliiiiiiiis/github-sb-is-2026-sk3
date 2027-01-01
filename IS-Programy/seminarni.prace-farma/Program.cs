@@ -715,3 +715,37 @@ class Program
             Console.WriteLine("Hru se nepodarilo nacist!");
         }
     }
+// Bezpecne zadavani cisel
+    static int ReadNumber(string message, int min, int max)
+    {
+        int number;
+
+        while (true)
+        {
+            Console.Write(message);
+
+            string input = Console.ReadLine() ?? "";
+
+            if (int.TryParse(input, out number) &&
+                number >= min &&
+                number <= max)
+            {
+                return number;
+            }
+
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine(
+                $"Neplatny vstup! Zadejte cele cislo od {min} do {max}.");
+
+            Console.ResetColor();
+        }
+    }
+
+    // Pauza pred navratem do menu
+    static void Pause()
+    {
+        Console.WriteLine();
+        Console.WriteLine("Stisknete Enter pro pokracovani...");
+        Console.ReadLine();
+    }
+}
