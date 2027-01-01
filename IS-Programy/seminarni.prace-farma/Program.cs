@@ -566,3 +566,56 @@ class Program
             }
         }
     }
+// Ulozeni hry do JSON souboru
+    static void SaveGame()
+    {
+        try
+        {
+            SaveData data = new SaveData();
+
+            data.Money = money;
+            data.Seeds = seeds;
+            data.Harvest = harvest;
+
+            data.Plots = new PlotSave[25];
+
+            int index = 0;
+
+            for (int row = 0; row < 5; row++)
+            {
+                for (int col = 0; col < 5; col++)
+                {
+                    Plot plot = farm[row, col];
+
+                    double remaining = 0;
+
+                    if (plot.ReadyAt != null)
+                    {
+                        remaining = Math.Max(
+                            0,
+                            (plot.ReadyAt.Value - DateTime.Now).TotalSeconds);
+                    }
+
+                    data.Plots[index] = new PlotSave
+                    {
+                        CropIndex = plot.CropIndex,
+                        RemainingSeconds = remaining
+                    };
+
+                    index++;
+                }
+            }
+
+            string json = JsonSerializer.Serialize(data);
+
+            File.WriteAllText("farm_save.json", json);
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("Hra byla uspesne ulozena!");
+            Console.ResetColor();
+        }
+        catch (Exception)
+        {
+            Console.WriteLine("Hru se nepodarilo ulozit.");
+        }
+    }
