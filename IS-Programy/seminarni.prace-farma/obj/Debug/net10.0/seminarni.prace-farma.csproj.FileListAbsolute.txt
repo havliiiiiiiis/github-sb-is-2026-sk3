@@ -1,0 +1,15 @@
+C:\aaa\github-sb-is-2026-sk3\IS-Programy\seminarni.prace-farma\bin\Debug\net10.0\seminarni.prace-farma.exe
+C:\aaa\github-sb-is-2026-sk3\IS-Programy\seminarni.prace-farma\bin\Debug\net10.0\seminarni.prace-farma.deps.json
+C:\aaa\github-sb-is-2026-sk3\IS-Programy\seminarni.prace-farma\bin\Debug\net10.0\seminarni.prace-farma.runtimeconfig.json
+C:\aaa\github-sb-is-2026-sk3\IS-Programy\seminarni.prace-farma\bin\Debug\net10.0\seminarni.prace-farma.dll
+C:\aaa\github-sb-is-2026-sk3\IS-Programy\seminarni.prace-farma\bin\Debug\net10.0\seminarni.prace-farma.pdb
+C:\aaa\github-sb-is-2026-sk3\IS-Programy\seminarni.prace-farma\obj\Debug\net10.0\seminarni.prace-farma.GeneratedMSBuildEditorConfig.editorconfig
+C:\aaa\github-sb-is-2026-sk3\IS-Programy\seminarni.prace-farma\obj\Debug\net10.0\seminarni.prace-farma.AssemblyInfoInputs.cache
+C:\aaa\github-sb-is-2026-sk3\IS-Programy\seminarni.prace-farma\obj\Debug\net10.0\seminarni.prace-farma.AssemblyInfo.cs
+C:\aaa\github-sb-is-2026-sk3\IS-Programy\seminarni.prace-farma\obj\Debug\net10.0\seminarni.prace-farma.csproj.CoreCompileInputs.cache
+C:\aaa\github-sb-is-2026-sk3\IS-Programy\seminarni.prace-farma\obj\Debug\net10.0\seminarni.prace-farma.sourcelink.json
+C:\aaa\github-sb-is-2026-sk3\IS-Programy\seminarni.prace-farma\obj\Debug\net10.0\seminarni.prace-farma.dll
+C:\aaa\github-sb-is-2026-sk3\IS-Programy\seminarni.prace-farma\obj\Debug\net10.0\refint\seminarni.prace-farma.dll
+C:\aaa\github-sb-is-2026-sk3\IS-Programy\seminarni.prace-farma\obj\Debug\net10.0\seminarni.prace-farma.pdb
+C:\aaa\github-sb-is-2026-sk3\IS-Programy\seminarni.prace-farma\obj\Debug\net10.0\seminarni.prace-farma.genruntimeconfig.cache
+C:\aaa\github-sb-is-2026-sk3\IS-Programy\seminarni.prace-farma\obj\Debug\net10.0\ref\seminarni.prace-farma.dll

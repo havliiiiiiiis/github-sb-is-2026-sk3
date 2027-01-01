@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "seminarni.prace-farma/1.0.0": {
+        "runtime": {
+          "seminarni.prace-farma.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "seminarni.prace-farma/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

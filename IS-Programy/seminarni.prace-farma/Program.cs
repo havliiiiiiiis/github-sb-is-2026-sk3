@@ -1,61 +1,46 @@
-﻿string again = "a";
-Console.Clear();
-// .ToLower() převede vstup na malá písmena, takže program bude pokračovat při zadávání malého "a" tak i velkého "A"
-while(again.ToLower() == "a")
+﻿using System;
+using System.IO;
+using System.Text.Json;
+
+// Informace o jednom políčku farmy
+class Plot
 {
-    Console.Clear();
-    Console.WriteLine("***************************************");
-    Console.WriteLine("************ Název programu ***********");
-    Console.WriteLine("***************************************");
-    Console.WriteLine("********** Sebastian Beneš ************");
-    Console.WriteLine("***************************************");
-    Console.WriteLine("***************************************");
-    Console.WriteLine();
+    public int CropIndex = -1;
+    public DateTime? ReadyAt = null;
+}
 
-    // Vstup první hodnoty
-    Console.Write("Zadejte první hodnotu (celé číslo): ");
-    int aaa;
-    while(!int.TryParse(Console.ReadLine(), out aaa))
+// Informace o jednotlivých plodinách
+class Crop
+{
+    public string Name;
+    public string ShortName;
+    public int SeedPrice;
+    public int SellPrice;
+    public int GrowthSeconds;
+
+    public Crop(string name, string shortName, int seedPrice,
+        int sellPrice, int growthSeconds)
     {
-        Console.Write("Nezadali jste celé číslo! Zadejte první hodnotu znovu (celé číslo): ");
+        Name = name;
+        ShortName = shortName;
+        SeedPrice = seedPrice;
+        SellPrice = sellPrice;
+        GrowthSeconds = growthSeconds;
     }
+}
 
-    // Vstup další hodnoty
-    Console.Write("Zadejte další hodnotu (celé číslo): ");
-    int bbb;
-    while(!int.TryParse(Console.ReadLine(), out bbb))
-    {
-        Console.Write("Nezadali jste celé číslo! Zadejte další hodnotu znovu (celé číslo): ");
-    }
+// Data jednoho políčka pro ulozeni do souboru
+class PlotSave
+{
+    public int CropIndex { get; set; }
+    public double RemainingSeconds { get; set; }
+}
 
-    
-    // Rekapitulace zadaných hodnot
-    Console.WriteLine();
-    Console.WriteLine("====================================");
-    // Proměnné vypsané vedle sebe
-    Console.WriteLine($"První číslo: {aaa}; Další číslo: {bbb}");
-    
-    Console.WriteLine("====================================");
-    Console.WriteLine();
-    
-
-    // Začátek konkrétního algoritmu
-
-
-
-
-    // Konec konkrétního algoritmu
-    
-
-
-
-
-    // Dotaz směrem k uživateli na opakování
-    Console.WriteLine();
-    Console.WriteLine();
-    Console.WriteLine("Pro opakování programu stiskněte klávesu a. Následně potvrďte klávesou Enter. ");
-    Console.WriteLine("Jakokouli jinou klávesou program ukončíte.");
-    Console.WriteLine();
-    Console.Write("Chcete program spustit znovu? ");
-    again = Console.ReadLine() ?? "";
+// Data cele ulozene hry
+class SaveData
+{
+    public int Money { get; set; }
+    public int[] Seeds { get; set; } = Array.Empty<int>();
+    public int[] Harvest { get; set; } = Array.Empty<int>();
+    public PlotSave[] Plots { get; set; } = Array.Empty<PlotSave>();
 }
