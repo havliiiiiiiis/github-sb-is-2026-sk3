@@ -303,3 +303,266 @@ class Program
                plot.ReadyAt != null &&
                DateTime.Now >= plot.ReadyAt.Value;
     }
+// Hlavni menu
+    static void ShowMenu()
+    {
+        Console.WriteLine("=============== MENU ===============");
+        Console.WriteLine("1 - Zasadit plodinu");
+        Console.WriteLine("2 - Zalevat plodinu");
+        Console.WriteLine("3 - Sklidit plodinu");
+        Console.WriteLine("4 - Obchod");
+        Console.WriteLine("5 - Prodat urodu");
+        Console.WriteLine("6 - Statistiky");
+        Console.WriteLine("7 - Ulozit hru");
+        Console.WriteLine("8 - Nacist hru");
+        Console.WriteLine("0 - Ukoncit hru");
+        Console.WriteLine("====================================");
+    }
+
+    // Zasazeni plodiny
+    static void PlantCrop()
+    {
+        Console.Clear();
+
+        Console.WriteLine("============== SAZENI ==============");
+
+        ShowCropList();
+
+        int choice = ReadNumber("Vyberte plodinu (1-6): ", 1, 6) - 1;
+
+        if (seeds[choice] <= 0)
+        {
+            Console.WriteLine("Nemate dostatek seminek!");
+            return;
+        }
+
+        int row = ReadNumber("Zadejte radek (1-5): ", 1, 5) - 1;
+        int col = ReadNumber("Zadejte sloupec (1-5): ", 1, 5) - 1;
+
+        Plot plot = farm[row, col];
+
+        if (plot.CropIndex != -1)
+        {
+            Console.WriteLine("Toto pole uz je obsazene!");
+            return;
+        }
+
+        plot.CropIndex = choice;
+        plot.ReadyAt = null;
+
+        seeds[choice]--;
+
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine("Plodina byla uspesne zasazena!");
+        Console.ResetColor();
+
+        Console.WriteLine("Nyni ji muzete zalevat.");
+    }
+
+    // Zalevani plodiny a spusteni casovace
+    static void WaterCrop()
+    {
+        Console.Clear();
+
+        Console.WriteLine("============== ZALEVANI ==============");
+
+        int row = ReadNumber("Radek pole (1-5): ", 1, 5) - 1;
+        int col = ReadNumber("Sloupec pole (1-5): ", 1, 5) - 1;
+
+        Plot plot = farm[row, col];
+
+        if (plot.CropIndex == -1)
+        {
+            Console.WriteLine("Na tomto poli nic neroste!");
+            return;
+        }
+
+        if (plot.ReadyAt != null)
+        {
+            Console.WriteLine("Tato plodina uz byla zalita!");
+            return;
+        }
+
+        Crop crop = crops[plot.CropIndex];
+
+        // Po zalevani se nastavi cas sklizne
+        plot.ReadyAt = DateTime.Now.AddSeconds(crop.GrowthSeconds);
+
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine("Plodina byla zalita!");
+        Console.ResetColor();
+
+        Console.WriteLine($"Za {crop.GrowthSeconds} sekund bude pripravena ke sklizni.");
+    }
+
+    // Sklizeni plodiny
+    static void HarvestCrop()
+    {
+        Console.Clear();
+
+        Console.WriteLine("============== SKLIZEN ==============");
+
+        int row = ReadNumber("Radek pole (1-5): ", 1, 5) - 1;
+        int col = ReadNumber("Sloupec pole (1-5): ", 1, 5) - 1;
+
+        Plot plot = farm[row, col];
+
+        if (plot.CropIndex == -1)
+        {
+            Console.WriteLine("Na tomto poli nic neroste!");
+            return;
+        }
+
+        if (plot.ReadyAt == null)
+        {
+            Console.WriteLine("Nejprve musite plodinu zalevat!");
+            return;
+        }
+
+        if (!IsReady(plot))
+        {
+            double seconds =
+                Math.Ceiling((plot.ReadyAt.Value - DateTime.Now).TotalSeconds);
+
+            Console.WriteLine($"Plodina jeste neni hotova. Zbyva {seconds} sekund.");
+            return;
+        }
+
+        int cropIndex = plot.CropIndex;
+
+        harvest[cropIndex]++;
+
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine($"Uspesne jste sklidili: {crops[cropIndex].Name}!");
+        Console.ResetColor();
+
+        // Policko se po sklizni uvolni
+        plot.CropIndex = -1;
+        plot.ReadyAt = null;
+    }
+
+    // Vypis nabidky plodin
+    static void ShowCropList()
+    {
+        Console.WriteLine();
+
+        for (int i = 0; i < crops.Length; i++)
+        {
+            Console.WriteLine(
+                $"{i + 1} - {crops[i].Name} | Seminka: {crops[i].SeedPrice} Kc" +
+                $" | Prodej: {crops[i].SellPrice} Kc" +
+                $" | Rust: {crops[i].GrowthSeconds} sekund" +
+                $" | Zasoba: {seeds[i]}");
+        }
+
+        Console.WriteLine();
+    }
+
+    // Nakup seminek
+    static void Shop()
+    {
+        Console.Clear();
+
+        Console.WriteLine("============== OBCHOD ==============");
+
+        ShowCropList();
+
+        int choice = ReadNumber("Co chcete koupit (1-6)? ", 1, 6) - 1;
+
+        int amount = ReadNumber("Kolik balicku chcete koupit? ", 1, 100);
+
+        int price = crops[choice].SeedPrice * amount;
+
+        if (price > money)
+        {
+            Console.WriteLine("Nemate dostatek penez!");
+            return;
+        }
+
+        money -= price;
+        seeds[choice] += amount;
+
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine("Nakup byl uspesny!");
+        Console.ResetColor();
+
+        Console.WriteLine($"Zaplatili jste {price} Kc.");
+    }
+
+    // Prodej sklizene urody
+    static void SellHarvest()
+    {
+        Console.Clear();
+
+        Console.WriteLine("============== PRODEJ URODY ==============");
+
+        for (int i = 0; i < crops.Length; i++)
+        {
+            Console.WriteLine($"{i + 1} - {crops[i].Name}: {harvest[i]} ks");
+        }
+
+        int choice = ReadNumber("Co chcete prodat (1-6)? ", 1, 6) - 1;
+
+        if (harvest[choice] <= 0)
+        {
+            Console.WriteLine("Tuto plodinu nemate na sklade!");
+            return;
+        }
+
+        int amount = ReadNumber(
+            "Kolik kusu chcete prodat? ",
+            1,
+            harvest[choice]);
+
+        int earned = amount * crops[choice].SellPrice;
+
+        harvest[choice] -= amount;
+        money += earned;
+
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine($"Prodej byl uspesny! Vydelali jste {earned} Kc.");
+        Console.ResetColor();
+    }
+
+    // Statistiky
+    static void ShowStatistics()
+    {
+        Console.Clear();
+
+        Console.WriteLine("============== STATISTIKY ==============");
+
+        Console.WriteLine($"Penize: {money} Kc");
+
+        Console.WriteLine();
+        Console.WriteLine("Zasoba seminek:");
+
+        for (int i = 0; i < crops.Length; i++)
+        {
+            Console.WriteLine($"{crops[i].Name}: {seeds[i]} ks");
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("Sklizena uroda:");
+
+        for (int i = 0; i < crops.Length; i++)
+        {
+            Console.WriteLine($"{crops[i].Name}: {harvest[i]} ks");
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("Zasazene plodiny:");
+
+        for (int row = 0; row < 5; row++)
+        {
+            for (int col = 0; col < 5; col++)
+            {
+                Plot plot = farm[row, col];
+
+                if (plot.CropIndex != -1)
+                {
+                    Console.WriteLine(
+                        $"{crops[plot.CropIndex].Name} - pole {row + 1},{col + 1}");
+                }
+            }
+        }
+    }
