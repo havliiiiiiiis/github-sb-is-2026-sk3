@@ -243,3 +243,63 @@ class Program
         Console.WriteLine();
         ShowCropProgress();
     }
+// Zobrazeni casu rustu jednotlivych plodin
+    static void ShowCropProgress()
+    {
+        Console.WriteLine("============== STAV PLODIN ==============");
+
+        bool found = false;
+
+        for (int row = 0; row < 5; row++)
+        {
+            for (int col = 0; col < 5; col++)
+            {
+                Plot plot = farm[row, col];
+
+                if (plot.CropIndex != -1)
+                {
+                    found = true;
+
+                    Crop crop = crops[plot.CropIndex];
+
+                    Console.Write($"{crop.Name} na poli {row + 1},{col + 1}: ");
+
+                    if (plot.ReadyAt == null)
+                    {
+                        Console.ForegroundColor = ConsoleColor.Yellow;
+                        Console.WriteLine("Ceka na zalevani");
+                    }
+                    else if (IsReady(plot))
+                    {
+                        Console.ForegroundColor = ConsoleColor.Green;
+                        Console.WriteLine("PRIPRAVENA KE SKLIZNI!");
+                    }
+                    else
+                    {
+                        double seconds =
+                            (plot.ReadyAt.Value - DateTime.Now).TotalSeconds;
+
+                        Console.ForegroundColor = ConsoleColor.Cyan;
+                        Console.WriteLine($"Roste - zbyva {Math.Ceiling(seconds)} sekund");
+                    }
+
+                    Console.ResetColor();
+                }
+            }
+        }
+
+        if (!found)
+        {
+            Console.WriteLine("Zatim nemate zadne zasazene plodiny.");
+        }
+
+        Console.WriteLine();
+    }
+
+    // Kontrola, jestli je plodina pripravena
+    static bool IsReady(Plot plot)
+    {
+        return plot.CropIndex != -1 &&
+               plot.ReadyAt != null &&
+               DateTime.Now >= plot.ReadyAt.Value;
+    }
