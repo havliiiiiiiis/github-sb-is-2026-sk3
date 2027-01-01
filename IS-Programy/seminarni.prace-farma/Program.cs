@@ -168,3 +168,78 @@ class Program
             }
         }
     }
+// Hlavicka programu
+    static void ShowHeader()
+    {
+        Console.ForegroundColor = ConsoleColor.Green;
+
+        Console.WriteLine("***************************************");
+        Console.WriteLine("************ MOJE FARMA ***************");
+        Console.WriteLine("***************************************");
+
+        Console.ResetColor();
+
+        Console.WriteLine($"Penize: {money} Kc");
+        Console.WriteLine();
+    }
+
+    // Zobrazeni mapy farmy
+    static void ShowFarm()
+    {
+        Console.WriteLine("============== MAPA FARMY ==============");
+        Console.WriteLine();
+
+        for (int row = 0; row < 5; row++)
+        {
+            for (int col = 0; col < 5; col++)
+            {
+                Plot plot = farm[row, col];
+
+                if (plot.CropIndex == -1)
+                {
+                    Console.Write("[  ] ");
+                }
+                else
+                {
+                    string name = crops[plot.CropIndex].ShortName;
+
+                    if (IsReady(plot))
+                    {
+                        Console.ForegroundColor = ConsoleColor.Green;
+                    }
+                    else if (plot.ReadyAt == null)
+                    {
+                        Console.ForegroundColor = ConsoleColor.Yellow;
+                    }
+                    else
+                    {
+                        Console.ForegroundColor = ConsoleColor.Cyan;
+                    }
+
+                    Console.Write($"[{name}] ");
+
+                    Console.ResetColor();
+                }
+            }
+
+            Console.WriteLine();
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("[  ] Prazdne pole");
+
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.WriteLine("[MR] Pripravena k zalevani");
+        Console.ResetColor();
+
+        Console.ForegroundColor = ConsoleColor.Cyan;
+        Console.WriteLine("[MR] Plodina roste");
+        Console.ResetColor();
+
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine("[MR] Pripravena ke sklizni");
+        Console.ResetColor();
+
+        Console.WriteLine();
+        ShowCropProgress();
+    }
